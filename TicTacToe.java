@@ -11,7 +11,7 @@ public class TicTacToe extends JPanel implements MouseListener {
 
     ArrayList<String> squares = new ArrayList<String>();
     public TicTacToe () {
-        initializeTiles();
+        //initializeTiles();
 
 
 
@@ -39,7 +39,7 @@ public void initializeTiles(){
     int tileCount = 8;
     int k = 0;
     while(k < tileCount){
-        Tile aTileObject = new Tile()
+        //Tile aTileObject = new Tile()
     }
 }
 
