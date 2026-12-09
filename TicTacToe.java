@@ -35,6 +35,7 @@ public void initializeTiles(){
 }
 
 public void paintComponent(Graphics g){
+    super.paintComponent(g);
 	Graphics2D g2d = (Graphics2D) g;
          // Vertical lines
         g2d.drawLine(100, 0, 100, 300);
@@ -66,8 +67,7 @@ public void paintComponent(Graphics g){
 }
 
 public void mouseClicked(MouseEvent e) {
-    turn++;
-    while (won == false){
+    if(!won){
         this.xClick = e.getX();
 		this.yClick = e.getY();
 
@@ -78,7 +78,9 @@ public void mouseClicked(MouseEvent e) {
 
         if(turn % 2 == 0){
         if(squares.get(index).getState().equals("")){
+            turn++;
             squares.get(index).setState("O");
+            repaint();
             if (
     (squares.get(0).getState().equals("O") && squares.get(1).getState().equals("O") && squares.get(2).getState().equals("O")) ||
 
@@ -97,11 +99,21 @@ public void mouseClicked(MouseEvent e) {
     (squares.get(2).getState().equals("O") && squares.get(4).getState().equals("O") && squares.get(6).getState().equals("O"))
     ) {
     System.out.println("O wins!");
+    won = true;
     }
         }
         }
+        else if((squares.get(0).getState().equals("X") || squares.get(0).getState().equals("O")) && (squares.get(1).getState().equals("X") || squares.get(1).getState().equals("O")) &&
+            (squares.get(2).getState().equals("X") || squares.get(2).getState().equals("O")) && (squares.get(3).getState().equals("X") || squares.get(3).getState().equals("O")) &&
+            (squares.get(4).getState().equals("X") || squares.get(4).getState().equals("O")) && (squares.get(5).getState().equals("X") || squares.get(5).getState().equals("O")) &&
+            (squares.get(6).getState().equals("X") || squares.get(6).getState().equals("O")) && (squares.get(7).getState().equals("X") || squares.get(7).getState().equals("O")) &&
+            (squares.get(8).getState().equals("X") || squares.get(8).getState().equals("O"))){
+                System.out.println("Draw!");
+                won = true;
+            }
         else{
-            if(squares.equals("")){
+            if(squares.get(index).getState().equals("")){
+                turn++;
             squares.get(index).setState("X");
                 repaint();
                 if (
@@ -122,6 +134,7 @@ public void mouseClicked(MouseEvent e) {
     (squares.get(2).getState().equals("X") && squares.get(4).getState().equals("X") && squares.get(6).getState().equals("X"))
 ) {
     System.out.println("X wins!");
+    won = true;
 }
     }
 }
